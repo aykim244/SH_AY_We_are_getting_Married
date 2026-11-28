@@ -498,7 +498,6 @@ function initHero() {
   let touchStartY = 0;
   let touchEndY = 0;
 
-
   // 사진을 열기 전 스크롤 위치 저장
   let savedScrollPosition = 0;
 
