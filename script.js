@@ -498,7 +498,20 @@ function initHero() {
   let touchStartY = 0;
   let touchEndY = 0;
 
+   let modalImages = [];
+  let modalIndex = 0;
+  let touchStartX = 0;
+  let touchEndX = 0;
+  let touchStartY = 0;
+  let touchEndY = 0;
+
+  // 사진을 열기 전 스크롤 위치 저장
+  let savedScrollPosition = 0;
+
   function openPhotoModal(images, index) {
+    // 현재 스크롤 위치 기억
+    savedScrollPosition = window.scrollY || window.pageYOffset || 0;
+
     modalImages = images;
     modalIndex = index;
     showModalImage();
@@ -509,6 +522,11 @@ function initHero() {
   function closePhotoModal() {
     $('#photoModal').classList.remove('is-open');
     document.body.classList.remove('no-scroll');
+
+    // 사진을 닫으면 이전 스크롤 위치로 복귀
+    requestAnimationFrame(() => {
+      window.scrollTo(0, savedScrollPosition);
+    });
   }
 
   function showModalImage() {
